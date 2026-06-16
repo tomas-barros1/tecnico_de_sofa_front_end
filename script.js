@@ -1,89 +1,99 @@
-const API = 'http://localhost:3000/api';
+const API = 'https://tecnico-de-sof-backend.onrender.com/api';
 
 const FLAGS = {
-  'Brasil': '🇧🇷','Argentina': '🇦🇷','Uruguai': '🇺🇾','Paraguai': '🇵🇾',
-  'Colômbia': '🇨🇴','Equador': '🇪🇨','Portugal': '🇵🇹','Espanha': '🇪🇸',
-  'França': '🇫🇷','Alemanha': '🇩🇪','Inglaterra': '🇬🇧','Holanda': '🇳🇱',
-  'Bélgica': '🇧🇪','Croácia': '🇭🇷','Suíça': '🇨🇭','Suécia': '🇸🇪',
-  'Noruega': '🇳🇴','Áustria': '🇦🇹','Escócia': '🏴󠁧󠁢󠁳󠁣󠁴󠁿','Turquia': '🇹🇷',
-  'México': '🇲🇽','Estados Unidos': '🇺🇸','Canadá': '🇨🇦','Panamá': '🇵🇦',
-  'Japão': '🇯🇵','Coreia do Sul': '🇰🇷','Arábia Saudita': '🇸🇦','Irã': '🇮🇷',
-  'Austrália': '🇦🇺','Catar': '🇶🇦','Iraque': '🇮🇶','Senegal': '🇸🇳',
-  'Costa do Marfim': '🇨🇮','Gana': '🇬🇭','Egito': '🇪🇬','Marrocos': '🇲🇦',
-  'Tunísia': '🇹🇳','Argélia': '🇩🇿','África do Sul': '🇿🇦','Cabo Verde': '🇨🇻',
-  'Nova Zelândia': '🇳🇿','Curaçao': '🇨🇼','Haiti': '🇭🇹','Jordânia': '🇯🇴',
-  'Uzbequistão': '🇺🇿','Bósnia e Herzegovina': '🇧🇦',
-  'República Democrática do Congo': '🇨🇩','Tchéquia': '🇨🇿',
+  'Brasil': '🇧🇷', 'Argentina': '🇦🇷', 'Uruguai': '🇺🇾', 'Paraguai': '🇵🇾',
+  'Colômbia': '🇨🇴', 'Equador': '🇪🇨', 'Portugal': '🇵🇹', 'Espanha': '🇪🇸',
+  'França': '🇫🇷', 'Alemanha': '🇩🇪', 'Inglaterra': '🇬🇧', 'Holanda': '🇳🇱',
+  'Bélgica': '🇧🇪', 'Croácia': '🇭🇷', 'Suíça': '🇨🇭', 'Suécia': '🇸🇪',
+  'Noruega': '🇳🇴', 'Áustria': '🇦🇹', 'Escócia': '🏴󠁧󠁢󠁳󠁣󠁴󠁿', 'Turquia': '🇹🇷',
+  'México': '🇲🇽', 'Estados Unidos': '🇺🇸', 'Canadá': '🇨🇦', 'Panamá': '🇵🇦',
+  'Japão': '🇯🇵', 'Coreia do Sul': '🇰🇷', 'Arábia Saudita': '🇸🇦', 'Irã': '🇮🇷',
+  'Austrália': '🇦🇺', 'Catar': '🇶🇦', 'Iraque': '🇮🇶', 'Senegal': '🇸🇳',
+  'Costa do Marfim': '🇨🇮', 'Gana': '🇬🇭', 'Egito': '🇪🇬', 'Marrocos': '🇲🇦',
+  'Tunísia': '🇹🇳', 'Argélia': '🇩🇿', 'África do Sul': '🇿🇦', 'Cabo Verde': '🇨🇻',
+  'Nova Zelândia': '🇳🇿', 'Curaçao': '🇨🇼', 'Haiti': '🇭🇹', 'Jordânia': '🇯🇴',
+  'Uzbequistão': '🇺🇿', 'Bósnia e Herzegovina': '🇧🇦',
+  'República Democrática do Congo': '🇨🇩', 'Tchéquia': '🇨🇿',
 };
 
 function getFlag(teamName) { return FLAGS[teamName] || '🏳️'; }
 
 const FORMATIONS = {
-  '4-3-3': { label: '4-3-3', positions: [
-    { id: 'gk',  label: 'GOL', x: 50, y: 88, role: 'goleiro' },
-    { id: 'lb',  label: 'LE',  x: 18, y: 70, role: 'lateral' },
-    { id: 'cb1', label: 'ZAG', x: 38, y: 72, role: 'zagueiro' },
-    { id: 'cb2', label: 'ZAG', x: 62, y: 72, role: 'zagueiro' },
-    { id: 'rb',  label: 'LD',  x: 82, y: 70, role: 'lateral' },
-    { id: 'cm1', label: 'MC',  x: 30, y: 48, role: 'meio-campo' },
-    { id: 'cm2', label: 'MC',  x: 50, y: 44, role: 'meio-campo' },
-    { id: 'cm3', label: 'MC',  x: 70, y: 48, role: 'meio-campo' },
-    { id: 'lw',  label: 'PE',  x: 20, y: 22, role: 'atacante' },
-    { id: 'st',  label: 'CA',  x: 50, y: 18, role: 'atacante' },
-    { id: 'rw',  label: 'PD',  x: 80, y: 22, role: 'atacante' },
-  ]},
-  '4-4-2': { label: '4-4-2', positions: [
-    { id: 'gk',  label: 'GOL', x: 50, y: 88, role: 'goleiro' },
-    { id: 'lb',  label: 'LE',  x: 18, y: 70, role: 'lateral' },
-    { id: 'cb1', label: 'ZAG', x: 38, y: 72, role: 'zagueiro' },
-    { id: 'cb2', label: 'ZAG', x: 62, y: 72, role: 'zagueiro' },
-    { id: 'rb',  label: 'LD',  x: 82, y: 70, role: 'lateral' },
-    { id: 'lm',  label: 'ME',  x: 18, y: 44, role: 'meio-campo' },
-    { id: 'cm1', label: 'MC',  x: 40, y: 46, role: 'meio-campo' },
-    { id: 'cm2', label: 'MC',  x: 60, y: 46, role: 'meio-campo' },
-    { id: 'rm',  label: 'MD',  x: 82, y: 44, role: 'meio-campo' },
-    { id: 'st1', label: 'CA',  x: 38, y: 18, role: 'atacante' },
-    { id: 'st2', label: 'CA',  x: 62, y: 18, role: 'atacante' },
-  ]},
-  '3-5-2': { label: '3-5-2', positions: [
-    { id: 'gk',  label: 'GOL', x: 50, y: 88, role: 'goleiro' },
-    { id: 'cb1', label: 'ZAG', x: 25, y: 72, role: 'zagueiro' },
-    { id: 'cb2', label: 'ZAG', x: 50, y: 74, role: 'zagueiro' },
-    { id: 'cb3', label: 'ZAG', x: 75, y: 72, role: 'zagueiro' },
-    { id: 'lm',  label: 'ME',  x: 14, y: 44, role: 'meio-campo' },
-    { id: 'cm1', label: 'MC',  x: 35, y: 46, role: 'meio-campo' },
-    { id: 'cm2', label: 'MC',  x: 50, y: 42, role: 'meio-campo' },
-    { id: 'cm3', label: 'MC',  x: 65, y: 46, role: 'meio-campo' },
-    { id: 'rm',  label: 'MD',  x: 86, y: 44, role: 'meio-campo' },
-    { id: 'st1', label: 'CA',  x: 38, y: 18, role: 'atacante' },
-    { id: 'st2', label: 'CA',  x: 62, y: 18, role: 'atacante' },
-  ]},
-  '4-2-3-1': { label: '4-2-3-1', positions: [
-    { id: 'gk',   label: 'GOL', x: 50, y: 88, role: 'goleiro' },
-    { id: 'lb',   label: 'LE',  x: 18, y: 70, role: 'lateral' },
-    { id: 'cb1',  label: 'ZAG', x: 38, y: 72, role: 'zagueiro' },
-    { id: 'cb2',  label: 'ZAG', x: 62, y: 72, role: 'zagueiro' },
-    { id: 'rb',   label: 'LD',  x: 82, y: 70, role: 'lateral' },
-    { id: 'cdm1', label: 'VOL', x: 35, y: 50, role: 'meio-campo' },
-    { id: 'cdm2', label: 'VOL', x: 65, y: 50, role: 'meio-campo' },
-    { id: 'lw',   label: 'PE',  x: 18, y: 30, role: 'atacante' },
-    { id: 'cam',  label: 'MAC', x: 50, y: 32, role: 'meio-campo' },
-    { id: 'rw',   label: 'PD',  x: 82, y: 30, role: 'atacante' },
-    { id: 'st',   label: 'CA',  x: 50, y: 16, role: 'atacante' },
-  ]},
-  '3-4-3': { label: '3-4-3', positions: [
-    { id: 'gk',  label: 'GOL', x: 50, y: 88, role: 'goleiro' },
-    { id: 'cb1', label: 'ZAG', x: 25, y: 72, role: 'zagueiro' },
-    { id: 'cb2', label: 'ZAG', x: 50, y: 74, role: 'zagueiro' },
-    { id: 'cb3', label: 'ZAG', x: 75, y: 72, role: 'zagueiro' },
-    { id: 'lm',  label: 'ME',  x: 14, y: 48, role: 'meio-campo' },
-    { id: 'cm1', label: 'MC',  x: 40, y: 46, role: 'meio-campo' },
-    { id: 'cm2', label: 'MC',  x: 60, y: 46, role: 'meio-campo' },
-    { id: 'rm',  label: 'MD',  x: 86, y: 48, role: 'meio-campo' },
-    { id: 'lw',  label: 'PE',  x: 20, y: 22, role: 'atacante' },
-    { id: 'st',  label: 'CA',  x: 50, y: 18, role: 'atacante' },
-    { id: 'rw',  label: 'PD',  x: 80, y: 22, role: 'atacante' },
-  ]},
+  '4-3-3': {
+    label: '4-3-3', positions: [
+      { id: 'gk', label: 'GOL', x: 50, y: 88, role: 'goleiro' },
+      { id: 'lb', label: 'LE', x: 18, y: 70, role: 'lateral' },
+      { id: 'cb1', label: 'ZAG', x: 38, y: 72, role: 'zagueiro' },
+      { id: 'cb2', label: 'ZAG', x: 62, y: 72, role: 'zagueiro' },
+      { id: 'rb', label: 'LD', x: 82, y: 70, role: 'lateral' },
+      { id: 'cm1', label: 'MC', x: 30, y: 48, role: 'meio-campo' },
+      { id: 'cm2', label: 'MC', x: 50, y: 44, role: 'meio-campo' },
+      { id: 'cm3', label: 'MC', x: 70, y: 48, role: 'meio-campo' },
+      { id: 'lw', label: 'PE', x: 20, y: 22, role: 'atacante' },
+      { id: 'st', label: 'CA', x: 50, y: 18, role: 'atacante' },
+      { id: 'rw', label: 'PD', x: 80, y: 22, role: 'atacante' },
+    ]
+  },
+  '4-4-2': {
+    label: '4-4-2', positions: [
+      { id: 'gk', label: 'GOL', x: 50, y: 88, role: 'goleiro' },
+      { id: 'lb', label: 'LE', x: 18, y: 70, role: 'lateral' },
+      { id: 'cb1', label: 'ZAG', x: 38, y: 72, role: 'zagueiro' },
+      { id: 'cb2', label: 'ZAG', x: 62, y: 72, role: 'zagueiro' },
+      { id: 'rb', label: 'LD', x: 82, y: 70, role: 'lateral' },
+      { id: 'lm', label: 'ME', x: 18, y: 44, role: 'meio-campo' },
+      { id: 'cm1', label: 'MC', x: 40, y: 46, role: 'meio-campo' },
+      { id: 'cm2', label: 'MC', x: 60, y: 46, role: 'meio-campo' },
+      { id: 'rm', label: 'MD', x: 82, y: 44, role: 'meio-campo' },
+      { id: 'st1', label: 'CA', x: 38, y: 18, role: 'atacante' },
+      { id: 'st2', label: 'CA', x: 62, y: 18, role: 'atacante' },
+    ]
+  },
+  '3-5-2': {
+    label: '3-5-2', positions: [
+      { id: 'gk', label: 'GOL', x: 50, y: 88, role: 'goleiro' },
+      { id: 'cb1', label: 'ZAG', x: 25, y: 72, role: 'zagueiro' },
+      { id: 'cb2', label: 'ZAG', x: 50, y: 74, role: 'zagueiro' },
+      { id: 'cb3', label: 'ZAG', x: 75, y: 72, role: 'zagueiro' },
+      { id: 'lm', label: 'ME', x: 14, y: 44, role: 'meio-campo' },
+      { id: 'cm1', label: 'MC', x: 35, y: 46, role: 'meio-campo' },
+      { id: 'cm2', label: 'MC', x: 50, y: 42, role: 'meio-campo' },
+      { id: 'cm3', label: 'MC', x: 65, y: 46, role: 'meio-campo' },
+      { id: 'rm', label: 'MD', x: 86, y: 44, role: 'meio-campo' },
+      { id: 'st1', label: 'CA', x: 38, y: 18, role: 'atacante' },
+      { id: 'st2', label: 'CA', x: 62, y: 18, role: 'atacante' },
+    ]
+  },
+  '4-2-3-1': {
+    label: '4-2-3-1', positions: [
+      { id: 'gk', label: 'GOL', x: 50, y: 88, role: 'goleiro' },
+      { id: 'lb', label: 'LE', x: 18, y: 70, role: 'lateral' },
+      { id: 'cb1', label: 'ZAG', x: 38, y: 72, role: 'zagueiro' },
+      { id: 'cb2', label: 'ZAG', x: 62, y: 72, role: 'zagueiro' },
+      { id: 'rb', label: 'LD', x: 82, y: 70, role: 'lateral' },
+      { id: 'cdm1', label: 'VOL', x: 35, y: 50, role: 'meio-campo' },
+      { id: 'cdm2', label: 'VOL', x: 65, y: 50, role: 'meio-campo' },
+      { id: 'lw', label: 'PE', x: 18, y: 30, role: 'atacante' },
+      { id: 'cam', label: 'MAC', x: 50, y: 32, role: 'meio-campo' },
+      { id: 'rw', label: 'PD', x: 82, y: 30, role: 'atacante' },
+      { id: 'st', label: 'CA', x: 50, y: 16, role: 'atacante' },
+    ]
+  },
+  '3-4-3': {
+    label: '3-4-3', positions: [
+      { id: 'gk', label: 'GOL', x: 50, y: 88, role: 'goleiro' },
+      { id: 'cb1', label: 'ZAG', x: 25, y: 72, role: 'zagueiro' },
+      { id: 'cb2', label: 'ZAG', x: 50, y: 74, role: 'zagueiro' },
+      { id: 'cb3', label: 'ZAG', x: 75, y: 72, role: 'zagueiro' },
+      { id: 'lm', label: 'ME', x: 14, y: 48, role: 'meio-campo' },
+      { id: 'cm1', label: 'MC', x: 40, y: 46, role: 'meio-campo' },
+      { id: 'cm2', label: 'MC', x: 60, y: 46, role: 'meio-campo' },
+      { id: 'rm', label: 'MD', x: 86, y: 48, role: 'meio-campo' },
+      { id: 'lw', label: 'PE', x: 20, y: 22, role: 'atacante' },
+      { id: 'st', label: 'CA', x: 50, y: 18, role: 'atacante' },
+      { id: 'rw', label: 'PD', x: 80, y: 22, role: 'atacante' },
+    ]
+  },
 };
 
 let teams = [];
@@ -191,9 +201,9 @@ function renderPitch() {
       <div class="pos-slot${player ? ' filled' : ''}" data-slot-id="${pos.id}" data-role="${pos.role}" style="left:${pos.x}%;top:${pos.y}%">
         <div class="slot-circle">
           ${player
-            ? `<img src="${player.imageUrl || fallbackSvg}" alt="${player.name}" onerror="this.src='${fallbackSvg}'">`
-            : `<span class="slot-label">${pos.label}</span>`
-          }
+        ? `<img src="${player.imageUrl || fallbackSvg}" alt="${player.name}" onerror="this.src='${fallbackSvg}'">`
+        : `<span class="slot-label">${pos.label}</span>`
+      }
         </div>
         ${player ? `<div class="slot-name">${player.name.split(' ').pop()}</div>` : ''}
       </div>
@@ -243,8 +253,8 @@ function openPlayerModal(pos) {
         <span class="close-modal">&times;</span>
         <h3>Escolher ${pos.label}</h3>
         ${available.length === 0
-          ? '<div class="no-players">Nenhum jogador disponível para esta posição</div>'
-          : available.map(p => `
+      ? '<div class="no-players">Nenhum jogador disponível para esta posição</div>'
+      : available.map(p => `
             <div class="player-option" data-name="${p.name}">
               <img src="${p.imageUrl || fallbackSvg}" alt="${p.name}" loading="lazy" onerror="this.src='${fallbackSvg}'">
               <div class="info">
@@ -253,14 +263,14 @@ function openPlayerModal(pos) {
               </div>
             </div>
           `).join('')
-        }
+    }
       </div>
     </div>
   `);
 
   $modal.find('.close-modal').on('click', () => $modal.remove());
   $modal.on('click', (e) => { if (e.target.id === 'player-modal') $modal.remove(); });
-  $modal.find('.player-option').on('click', function() {
+  $modal.find('.player-option').on('click', function () {
     const name = $(this).data('name');
     const player = players.find(p => p.name === name);
     if (player) {
@@ -300,11 +310,11 @@ function loadPlayersForTeam(teamName) {
   renderPlayerList();
   renderPitch();
 
-  $.get(API + '/teams/' + encodeURIComponent(teamName), function(data) {
+  $.get(API + '/teams/' + encodeURIComponent(teamName), function (data) {
     if (Array.isArray(data)) players = data;
     renderPlayerList();
     renderPitch();
-  }).fail(function() {
+  }).fail(function () {
     players = [];
     $('#player-list').html('<div class="no-players" style="color:#e74c3c;">Erro ao carregar jogadores</div>');
     renderPitch();
@@ -312,7 +322,7 @@ function loadPlayersForTeam(teamName) {
 }
 
 function init() {
-  $.get(API + '/teams', function(data) {
+  $.get(API + '/teams', function (data) {
     if (data && data.teams) {
       teams = data.teams;
       const $select = $('#team-select');
@@ -322,25 +332,25 @@ function init() {
       $select.val(currentTeam);
       loadPlayersForTeam(currentTeam);
     }
-  }).fail(function() {
+  }).fail(function () {
     $('#player-list').html('<div class="no-players" style="color:#e74c3c;">Erro ao conectar com o servidor</div>');
   });
 
-  $('#team-select').on('change', function() { loadPlayersForTeam($(this).val()); });
+  $('#team-select').on('change', function () { loadPlayersForTeam($(this).val()); });
 
   const $formSelect = $('#formation');
   $formSelect.empty();
   Object.entries(FORMATIONS).forEach(([key, f]) => $formSelect.append(`<option value="${key}">${f.label}</option>`));
   $formSelect.val(currentFormation);
-  $formSelect.on('change', function() {
+  $formSelect.on('change', function () {
     currentFormation = $(this).val();
     squad = {};
     renderPitch(); renderPlayerList();
   });
 
-  $('#clearBtn').on('click', function() { squad = {}; renderPitch(); renderPlayerList(); });
+  $('#clearBtn').on('click', function () { squad = {}; renderPitch(); renderPlayerList(); });
 
-  $('.filter-btn').on('click', function() {
+  $('.filter-btn').on('click', function () {
     $('.filter-btn').removeClass('active');
     $(this).addClass('active');
     currentFilter = $(this).data('filter');
@@ -348,12 +358,12 @@ function init() {
   });
 }
 
-$(function() { init(); });
+$(function () { init(); });
 
 // ── EXPORT PNG (canvas) ────────────────────────────────────────────────────
 $('#exportBtn').on('click', () => $('#export-modal').addClass('open'));
 $('#closeExport').on('click', () => $('#export-modal').removeClass('open'));
-$('#export-modal').on('click', function(e) { if (e.target === this) $(this).removeClass('open'); });
+$('#export-modal').on('click', function (e) { if (e.target === this) $(this).removeClass('open'); });
 
 function buildExportCanvas() {
   const W = 400, H = 620;
