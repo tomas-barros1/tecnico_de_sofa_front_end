@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Técnico de Sofá</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script defer src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script defer src="script.js"></script>
+</head>
+<body>
+
+<header>
+  <div class="logo-area">
+    <div class="logo-icon">🛋️</div>
+    <div class="logo-text">
+      <h1>Técnico de Sofá</h1>
+      <span>Copa do Mundo · Escalação</span>
+    </div>
+  </div>
+  <div class="controls">
+    <label for="team-select">Seleção</label>
+    <select id="team-select"></select>
+    <label for="formation">Formação</label>
+    <select id="formation"></select>
+  </div>
+  <div class="header-actions">
+    <button class="btn btn-ghost" id="clearBtn">↺ Limpar</button>
+    <button class="btn btn-gold" id="exportBtn">📷 Salvar</button>
+  </div>
+</header>
+
+<main>
+  <section id="player-panel">
+    <div class="panel-header">
+      <h2 id="panel-title">Jogadores</h2>
+      <div class="filter-buttons">
+        <button class="filter-btn active" data-filter="all">Todos</button>
+        <button class="filter-btn" data-filter="goleiro">Goleiros</button>
+        <button class="filter-btn" data-filter="zagueiro">Zagueiros</button>
+        <button class="filter-btn" data-filter="lateral">Laterais</button>
+        <button class="filter-btn" data-filter="meio-campo">Meio</button>
+        <button class="filter-btn" data-filter="atacante">Atacantes</button>
+      </div>
+    </div>
+    <div id="player-list"></div>
+  </section>
+
+  <section id="pitch-panel">
+    <div id="pitch">
+      <div class="pitch-line-center"></div>
+      <div class="pitch-circle"></div>
+      <div class="pitch-dot"></div>
+      <div class="pitch-box-top"></div>
+      <div class="pitch-box-bottom"></div>
+      <div class="pitch-box-small-top"></div>
+      <div class="pitch-box-small-bottom"></div>
+      <div class="pitch-pen-top"></div>
+      <div class="pitch-pen-bottom"></div>
+      <div id="positions-container"></div>
+    </div>
+  </section>
+</main>
+
+<!-- Export modal -->
+<div id="export-modal">
+  <div class="export-modal-content">
+    <h3>Salvar Escalação</h3>
+    <p>Escolha como deseja salvar sua escalação:</p>
+    <div class="export-actions">
+      <button class="btn btn-gold" id="saveFilePng">⬇ Baixar PNG</button>
+      <button class="btn btn-ghost" id="copyClipboard">📋 Copiar para área de transferência</button>
+    </div>
+    <button class="export-cancel" id="closeExport">Cancelar</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+</body>
+</html>
